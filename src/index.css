@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--bg-color);
+  --color-primary: var(--primary-color);
+  --color-secondary: var(--secondary-color);
+  --color-accent: var(--accent-color);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  
+  --font-family-sans: "Space Grotesk", sans-serif;
+  --font-family-orbitron: "Orbitron", sans-serif;
+  
+  --animate-reveal: reveal 0.8s cubic-bezier(0.4, 0.0, 0.2, 1) forwards;
+  
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+:root, :root.dark {
+  --bg-color: #0B0D10;
+  --primary-color: #7C7CFF;
+  --secondary-color: #00F5D4;
+  --accent-color: #F72585;
+  --text-primary: #EDEDED;
+  --text-secondary: #9CA3AF;
+  
+  --glass-effect: rgba(255, 255, 255, 0.08);
+  color-scheme: dark;
+}
+
+:root.light {
+  --bg-color: #F8FAFC;
+  --primary-color: #5C5CFF;
+  --secondary-color: #00C4A7;
+  --accent-color: #D71565;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  
+  --glass-effect: rgba(0, 0, 0, 0.05);
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Utilities */
+.glass {
+  background: var(--glass-effect);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(128, 128, 128, 0.2);
+}
+@keyframes shooting-star {
+  0% {
+    transform: rotate(var(--star-angle, 45deg)) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--star-opacity, 1);
+  }
+  80% {
+    opacity: var(--star-opacity, 1);
+  }
+  100% {
+    /* Translate entirely off-screen along the defined angle */
+    transform: rotate(var(--star-angle, 45deg)) translateX(2500px);
+    opacity: 0;
+  }
+}
+
+.star-trail {
+  /* Dynamic gradient with transparent tail and bright head */
+  background: linear-gradient(90deg, transparent 0%, rgba(138, 156, 255, 0.2) 60%, rgba(255, 255, 255, 1) 100%);
+  position: absolute;
+}
+
+/* The actual "head" of the meteor */
+.star-trail::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 3px rgba(255, 255, 255, 0.9), 0 0 20px 6px rgba(138, 156, 255, 0.6);
+}
